@@ -6,6 +6,7 @@ use crate::types::SupportedFormats;
 use clap::{Parser, Subcommand};
 use comfy_table::{Cell, Color, Table, presets::UTF8_FULL};
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 #[derive(Debug, Parser)]
 #[command(
@@ -108,6 +109,25 @@ pub enum Commands {
 
     /// Start the MCP server over stdio transport
     Mcp,
+}
+
+/// Shared entrypoint for both `anything-to-md` and its short alias `atmd`.
+pub async fn main_cli() -> ExitCode {
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
+        )
+        .with_writer(std::io::stderr)
+        .init();
+
+    match run_cli().await {
+        Ok(code) => ExitCode::from(code as u8),
+        Err(err) => {
+            eprintln!("Error: {err:#}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 pub async fn run_cli() -> anyhow::Result<i32> {
@@ -343,7 +363,7 @@ fn print_doctor_table(status: &BackendStatus) {
     table.add_row(feat_row(
         "MCP Server (rmcp)",
         status.compiled_features.mcp_server,
-        "stdio transport (`anything-to-md mcp` / `anything-to-md-mcp`)",
+        "stdio transport (`atmd mcp` / `anything-to-md mcp` / `anything-to-md-mcp`)",
     ));
     table.add_row(feat_row(
         "Native ONNX OCR (oar-ocr)",

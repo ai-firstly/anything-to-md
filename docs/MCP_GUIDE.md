@@ -6,7 +6,7 @@
 
 ## 1. 启动方式
 
-构建或安装后（`make release` 或 `make install`），以下两种命令等价：
+构建或安装后（`make release` 或 `make install`），以下三种命令等价：
 
 ```bash
 # 方式一：专用 MCP 二进制
@@ -14,6 +14,9 @@ anything-to-md-mcp
 
 # 方式二：主 CLI 子命令
 anything-to-md mcp
+
+# 方式三：短命令别名
+atmd mcp
 ```
 
 ---

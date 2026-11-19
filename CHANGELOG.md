@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.3.0] - 2026-11-19
 
 ### Added
-- **Rust 原生重构（方案 A 混合架构）**：默认编译零 C++ 构建依赖，提供单二进制 CLI（`anything-to-md`）与独立 MCP Server（`anything-to-md-mcp`）。
+- **Rust 原生重构（方案 A 混合架构）**：默认编译零 C++ 构建依赖，提供单二进制 CLI（`anything-to-md` 及短命令别名 `atmd`）与独立 MCP Server（`anything-to-md-mcp`）。
 - **纯 Rust 多格式转换引擎**：
   - Office：DOCX（标题/粗斜体/超链接/列表/表格）、PPTX（按页号排序/表格/备注）、XLSX/XLSM/XLS/XLSB/ODS（`calamine`）、ODT/ODP。
   - PDF 四级降级链：`mineru` CLI（可选）→ `pdf-extract` → `lopdf` → `pdftoppm + AutoOcr`（扫描件兜底）。

@@ -13,24 +13,26 @@ description: |
 
 ## Quick Commands
 
+Both `anything-to-md` and the short alias `atmd` are installed and identical:
+
 ```bash
 # Check available native features and optional external tools
-anything-to-md doctor
+atmd doctor
 
 # Convert a single file
-anything-to-md file document.pdf -o ./output
+atmd file document.pdf -o ./output
 
 # Batch convert a directory in parallel with report
-anything-to-md dir ./docs ./markdown --report
+atmd dir ./docs ./markdown --report
 
 # Extract YouTube transcript
-anything-to-md youtube "https://www.youtube.com/watch?v=..." -o transcript.md
+atmd youtube "https://www.youtube.com/watch?v=..." -o transcript.md
 
 # Convert a web page or RSS/Atom feed
-anything-to-md url "https://example.com" -o page.md
+atmd url "https://example.com" -o page.md
 
 # Start MCP stdio server
-anything-to-md-mcp
+anything-to-md-mcp   # or: atmd mcp
 ```
 
 ## MCP Tools

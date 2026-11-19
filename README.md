@@ -56,10 +56,10 @@
 # 查看所有可用构建与开发命令
 make help
 
-# 默认发布构建（零 C++ 依赖，生成 target/release/anything-to-md 与 anything-to-md-mcp）
+# 默认发布构建（零 C++ 依赖，生成 target/release/anything-to-md、atmd 与 anything-to-md-mcp）
 make release
 
-# 安装到 ~/.cargo/bin
+# 安装到 ~/.cargo/bin（同时安装 anything-to-md、短命令 atmd 与 anything-to-md-mcp）
 make install
 
 # 运行本地完整 CI（格式检查 + clippy + 单元测试 + 集成测试）
@@ -93,27 +93,29 @@ make install FEATURES=ocr-onnx-coreml
 
 ## CLI 使用示例
 
+安装后可直接使用完整命令 `anything-to-md` 或短命令别名 **`atmd`**（两者功能完全一致）：
+
 ```bash
 # 检查本机可用引擎与工具链状态
-anything-to-md doctor
+atmd doctor            # 等价于 anything-to-md doctor
 
 # 查看支持的所有格式
-anything-to-md formats
+atmd formats
 
 # 单文件转换（-p 同时打印 Markdown 到 stdout）
-anything-to-md file report.pdf -o ./output -p
+atmd file report.pdf -o ./output -p
 
 # 目录并发批量转换（rayon 多线程 + 生成转换报告）
-anything-to-md dir ./my-docs ./my-mds --report -j 4
+atmd dir ./my-docs ./my-mds --report -j 4
 
 # 扁平输出 + 自定义忽略规则
-anything-to-md dir ./my-docs ./flat-mds --flat --skip "*.tmp" --skip "draft_*"
+atmd dir ./my-docs ./flat-mds --flat --skip "*.tmp" --skip "draft_*"
 
 # YouTube 字幕转写（纯 Rust InnerTube + 自动 yt-dlp 兜底）
-anything-to-md youtube "https://www.youtube.com/watch?v=..." -o ./transcript.md --lang zh-Hans,en
+atmd youtube "https://www.youtube.com/watch?v=..." -o ./transcript.md --lang zh-Hans,en
 
 # 任意网页 / RSS / Atom 转 Markdown
-anything-to-md url "https://example.com/article" -o ./article.md
+atmd url "https://example.com/article" -o ./article.md
 ```
 
 ---

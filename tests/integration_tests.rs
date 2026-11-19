@@ -455,3 +455,40 @@ fn mcp_server_stdio_handshake_and_tools() {
     drop(stdin);
     let _ = child.wait();
 }
+
+#[test]
+fn atmd_short_cli_alias_works() {
+    let atmd = env!("CARGO_BIN_EXE_atmd");
+
+    // 1. `atmd doctor --json`
+    let doctor_out = Command::new(atmd)
+        .args(["doctor", "--json"])
+        .output()
+        .expect("run atmd doctor");
+    assert!(doctor_out.status.success());
+    let status: serde_json::Value =
+        serde_json::from_slice(&doctor_out.stdout).expect("valid doctor JSON");
+    assert_eq!(status["compiled_features"]["pure_rust_documents"], true);
+
+    // 2. `atmd file <input> -p`
+    let tmp = tempfile::tempdir().unwrap();
+    let html_path = tmp.path().join("hello.html");
+    std::fs::write(
+        &html_path,
+        "<h1>Hello ATMD</h1><p>Short CLI alias works.</p>",
+    )
+    .unwrap();
+
+    let file_out = Command::new(atmd)
+        .arg("file")
+        .arg(&html_path)
+        .args(["-o"])
+        .arg(tmp.path())
+        .arg("-p")
+        .output()
+        .expect("run atmd file");
+    assert!(file_out.status.success());
+    let stdout = String::from_utf8_lossy(&file_out.stdout);
+    assert!(stdout.contains("Hello ATMD"), "stdout:\n{stdout}");
+    assert!(tmp.path().join("hello.md").is_file());
+}

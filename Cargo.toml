@@ -6,6 +6,7 @@ rust-version = "1.100"
 description = "Convert any file to LLM-ready Markdown - Rust CLI + MCP Server (Plan A hybrid architecture)"
 readme = "README.md"
 license = "MIT"
+default-run = "anything-to-md"
 keywords = ["markdown", "mcp", "llm", "document-converter", "ocr"]
 categories = ["command-line-utilities", "text-processing", "multimedia"]
 
@@ -16,6 +17,10 @@ path = "src/lib.rs"
 [[bin]]
 name = "anything-to-md"
 path = "src/bin/anything-to-md.rs"
+
+[[bin]]
+name = "atmd"
+path = "src/bin/atmd.rs"
 
 [[bin]]
 name = "anything-to-md-mcp"

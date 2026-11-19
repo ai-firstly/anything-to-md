@@ -28,6 +28,7 @@ src/
 ├── mcp.rs                    # 官方 rmcp stdio MCP Server（5 个工具）
 ├── bin/
 │   ├── anything-to-md.rs     # 主 CLI 可执行文件
+│   ├── atmd.rs               # CLI 短命令别名可执行文件（`atmd`）
 │   └── anything-to-md-mcp.rs # 独立 MCP Server 可执行文件
 ├── ocr/
 │   └── mod.rs                # OcrBackend trait + OnnxPaddleOcr + TesseractCliOcr + AutoOcr

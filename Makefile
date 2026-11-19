@@ -62,7 +62,7 @@ build-full: ## Build release with full native AI stack (ocr-onnx + whisper)
 # Install Targets
 # ---------------------------------------------------------------------------
 
-install: ## Install binaries into ~/.cargo/bin (optional: FEATURES=...)
+install: ## Install binaries (anything-to-md, atmd, anything-to-md-mcp) into ~/.cargo/bin
 	$(CARGO) install --path . --force $(FEATURE_FLAGS)
 
 install-ocr: ## Install binaries with native ONNX OCR enabled

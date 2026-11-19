@@ -1,0 +1,9 @@
+/target
+Cargo.lock
+.DS_Store
+*.swp
+*.tmp
+.env
+models/
+output/
+anything-to-md/

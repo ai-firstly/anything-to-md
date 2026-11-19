@@ -1,0 +1,89 @@
+[package]
+name = "anything-to-md"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Convert any file to LLM-ready Markdown - Rust CLI + MCP Server (Plan A hybrid architecture)"
+readme = "README.md"
+license = "MIT"
+keywords = ["markdown", "mcp", "llm", "document-converter", "ocr"]
+categories = ["command-line-utilities", "text-processing", "multimedia"]
+
+[lib]
+name = "anything_to_md"
+path = "src/lib.rs"
+
+[[bin]]
+name = "anything-to-md"
+path = "src/bin/anything-to-md.rs"
+
+[[bin]]
+name = "anything-to-md-mcp"
+path = "src/bin/anything-to-md-mcp.rs"
+
+[features]
+default = []
+# In-process ONNX PaddleOCR + document layout engine via oar-ocr
+ocr-onnx = ["dep:oar-ocr"]
+ocr-onnx-auto-download = ["ocr-onnx", "oar-ocr/auto-download"]
+ocr-onnx-coreml = ["ocr-onnx", "oar-ocr/coreml"]
+ocr-onnx-cuda = ["ocr-onnx", "oar-ocr/cuda"]
+# In-process Whisper audio transcription via whisper.cpp (requires cmake + C++ toolchain)
+whisper = ["dep:whisper-rs", "dep:hound"]
+whisper-metal = ["whisper", "whisper-rs/metal"]
+whisper-cuda = ["whisper", "whisper-rs/cuda"]
+# Full native AI stack
+full = ["ocr-onnx", "whisper"]
+
+[dependencies]
+# CLI & Terminal UI
+clap = { version = "4.6", features = ["derive", "env"] }
+comfy-table = "8.0"
+indicatif = "0.18"
+
+# MCP Server (official Rust SDK)
+rmcp = { version = "3.11", features = ["server", "macros", "transport-io"] }
+
+# Async & Concurrency
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "time"] }
+rayon = "1.10"
+
+# Serialization & Error Handling
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Directory Traversal & Ignore Patterns
+globset = "0.4"
+tempfile = "3"
+
+# Document & Data Parsers (Pure Rust)
+zip = { version = "9.7", default-features = false, features = ["deflate"] }
+quick-xml = "0.42"
+calamine = "0.38"
+htmd = "0.6"
+pdf-extract = "0.12"
+lopdf = "0.47"
+csv = "1.3"
+
+# Web & YouTube
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset", "http2", "json", "gzip", "deflate"] }
+url = "2.5"
+
+# Image & Video Processing (Perceptual Hash + Text Similarity)
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "tiff", "webp"] }
+image_hasher = "3.1"
+similar = "3.2"
+
+# Optional Native AI Inference Engines
+oar-ocr = { version = "0.11", optional = true }
+whisper-rs = { version = "0.16", optional = true }
+hound = { version = "3.5", optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
